@@ -53,15 +53,15 @@
 				"type": "Copy",
 				"dependsOn": [
 					{
-						"activity": "set start time",
+						"activity": "Read table Details",
 						"dependencyConditions": [
-							"Skipped"
+							"Succeeded"
 						]
 					},
 					{
-						"activity": "Read table Details",
+						"activity": "set start time",
 						"dependencyConditions": [
-							"Skipped"
+							"Succeeded"
 						]
 					}
 				],
@@ -114,7 +114,7 @@
 						"parameters": {
 							"container": "landing",
 							"folder": {
-								"value": "@concat(\n    activity('Read table Details').output.firstRow.source_system,\n    '/',activity('Read table Details').output.firstRow.source_tabe_name,\n    '/',\n    variables('start_time')\n)",
+								"value": "@concat(\n    activity('Read table Details').output.firstRow.source_system,\n    '/',activity('Read table Details').output.firstRow.source_table_name,\n    '/',\n    variables('start_time')\n)",
 								"type": "Expression"
 							}
 						}
